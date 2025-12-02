@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Letter</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+  <div class="envlope-wrapper">
+      <div id="envelope" class="close">
+          <div class="front flap"></div>
+          <div class="front pocket"></div>
+          <div class="letter" id="draggable-letter">
+              <div class="letter-content">
+                  <h1>Oi, mané</h1>
+                  <p>Olha, não sou muito bom com cartinhas, mas essa é a minha primeira de muitas pra você, meu amor.</p>
+                  <p>Já tem uns dias que eu decidi escrever uma pra você, mas sempre acabava sem tempo de fazer isso, porque estava gastando todo o meu tempo livre com você. E não me arrependo, tá?</p>
+                  <p>Sabe, essa minha cartinha pra você nunca vai se rasgar ou se apagar. Ela sempre vai fazer parte da nossa história, que começou comigo apanhando pra você no joguinho, a gente se estranhando... Eu achando que você era homem, e você achando que eu era viado. Kkkkkkkk. A gente é muito idiota, mas mano, a parada mais aleatória dessa história é que eu sempre acabo me apaixonando por você. Kkkkk.</p>
+                  <p>Amo o fato de que nossa história é doida e engraçada, e, tipo assim, eu não mudaria nada nela, porque eu sempre quero acabar aqui: te amando e apaixonado por você. Ser seu namorado e seu amor é muito bom.</p>
+                  <p>É simplesmente a melhor sensação que eu já senti, e eu nunca me senti tão bem assim. Cê não tem nem noção do tanto que eu te amo, e olha que eu nem sei explicar.</p>
+                  <p>Porque, tipo assim, eu já tinha decidido nunca mais amar alguém ou me apaixonar, aí vem você e buga toda a minha mente com esse seu jeito, mané. Aí cê me quebra. Kkkkk.</p>
+                  <p>Porque, tipo, tudo em você simplesmente me deixou tão atraído que, até hoje, eu não paro nem um pouco de pensar nisso aí, ou em você, cê simplesmente não sai da minha cabeça. Kkk. Eu simplesmente amo tudo em você.</p>
+                  <p>Amo seus jeitos e manias. Amo quando você fica toda menininha e carinhosa, quando me chama de amor, quando faz suas piadas ruins e erra por causa da dicção. Kkkkk. Ou quando divide comigo suas fofocas, ou melhor, seus comentários do dia a dia. Amo quando você ri de tudo pra mim, quando faz piadas maliciosas.</p>
+                  <p>Amo, simplesmente, o fato de que sempre que você tá comigo, você tá sempre falando com um baita sorriso bobo, que eu simplesmente queria encher de beijo. Você tá longe. É paia, tá? Pq não dá nem pra te beijar aff kkk.</p>
+                  <p>Mas assim... amor, eu te amo quando você fica tímida e sem voz quando te falo sacanagens ou começo a me declarar. Kkkkk. Você nunca sabe como reagir ao seu namorado, né? Minha princesinha safada. Kkkkk.</p>
+                  <p>Amo muito sua voz, sua risada, seu jeito manhoso. Sabe, uma das melhores partes do meu dia é quando você mostra isso pra mim, e eu fico querendo te mimar, às vezes com um beijinho ou dizendo o quanto te quero, só pra te ver ainda mais bobona. Kkk.</p>
+                  <p>Eu amo tantas coisas em você que, às vezes, fico sem saber como descrever isso. Por isso, eu vou tentar sempre te falar.</p>
+                  <p>Tem uma coisa que você fez e eu simplesmente amei e achei foda, foi quando você me levou a sério, me defendeu de um fdp e mandou ele pra merda. Foi aí que eu percebi que você é inteiramente minha. E o quanto eu era importante pra você, tipo essa parada é mútua, tlgd, você é muito importante pra mim.</p>
+                  <p>E assim, nunca fizeram isso aí por mim, meu, você fez kk, meu coração ficou quentinho por você. Kkkkkkkkk. Ao ponto de eu me sentir o cara mais incrível e sortudo do mundo só por você ser minha. Sou inteiramente grato por você estar na minha vida.</p>
+                  <p>Então só queria te dizer que eu te amo muito, de verdade. Você é o amor da minha vida, e eu nem precisei te olhar uma única vez pra ter certeza disso. Kkkkkkk</p>
+                  <p class="signature">❤️</p>
+              </div>
+          </div>
+          <div class="hearts">
+              <div class="heart a1"></div>
+              <div class="heart a2"></div>
+              <div class="heart a3"></div>
+          </div>
+      </div>
+  </div>
+
+  <div class="reset">
+      <button id="open">Abrir</button>
+      <button id="reset">Fechar</button>
+  </div>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player">
+    <audio id="audio-player"></audio>
+    
+    <div class="player-header">
+      <div class="track-info">
+        <div class="album-art">
+          <img id="album-cover" src="https://via.placeholder.com/60?text=Music" alt="Album Art">
+        </div>
+        <div class="track-details">
+          <div class="track-title" id="track-title">Selecione uma música</div>
+          <div class="track-artist" id="track-artist">Artista</div>
+        </div>
+      </div>
+      <div class="heart-icon">
+        <i class="fas fa-heart"></i>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <button class="control-btn" id="prev-btn"><i class="fas fa-step-backward"></i></button>
+      <button class="control-btn play-btn" id="play-btn"><i class="fas fa-play"></i></button>
+      <button class="control-btn" id="next-btn"><i class="fas fa-step-forward"></i></button>
+    </div>
+
+    <div class="progress-container">
+      <span class="time" id="current-time">0:00</span>
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+        <input type="range" id="progress-slider" min="0" max="100" value="0">
+      </div>
+      <span class="time" id="duration">0:00</span>
+    </div>
+
+    <div class="playlist">
+      <h3>Playlist</h3>
+      <div class="playlist-items" id="playlist-items"></div>
+    </div>
+  </div>
+</div>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js'></script>
+<script>
+$(document).ready(function() {
+    // ============================================
+    // ENVELOPE & LETTER FUNCTIONALITY
+    // ============================================
+    const envelope = $('#envelope');
+    const btn_open = $("#open");
+    const btn_reset = $("#reset");
+    const letter = $("#draggable-letter");
+    const letterContent = $(".letter-content");
+
+    let isDragging = false;
+    let startY;
+    let scrollTop;
+    let maxScroll;
+    let lastY;
+    let velocity = 0;
+    let lastTime;
+    let rafId;
+
+    function updateMaxScroll() {
+        maxScroll = letterContent.height() - letter.height();
+        if (maxScroll < 0) maxScroll = 0;
+    }
+
+    function animateScroll() {
+        if (!isDragging && Math.abs(velocity) > 0.1) {
+            const newTop = parseInt(letterContent.css('top')) + velocity * 16;
+            velocity *= 0.95;
+
+            if (newTop > 0) {
+                letterContent.css('top', '0');
+                velocity = 0;
+            } else if (newTop < -maxScroll) {
+                letterContent.css('top', -maxScroll + 'px');
+                velocity = 0;
+            } else {
+                letterContent.css('top', newTop + 'px');
+                rafId = requestAnimationFrame(animateScroll);
+            }
+        }
+    }
+
+    setTimeout(updateMaxScroll, 100);
+
+    function open() {
+        envelope.addClass("open").removeClass("close");
+    }
+
+    function close() {
+        envelope.addClass("close").removeClass("open");
+        letterContent.css('top', '0');
+    }
+
+    envelope.on('click touchend', function(e) {
+        if (!isDragging) {
+            open();
+        }
+        e.preventDefault();
+    });
+
+    btn_open.click(open);
+    btn_reset.click(close);
+
+    letter.on('mousedown touchstart', function(e) {
+        isDragging = true;
+        letter.addClass('dragging');
+        letterContent.addClass('dragging');
+
+        const touch = e.type === 'touchstart' ? e.touches[0] : e;
+        startY = touch.pageY;
+        lastY = startY;
+        lastTime = Date.now();
+        velocity = 0;
+
+        scrollTop = parseInt(letterContent.css('top')) || 0;
+        cancelAnimationFrame(rafId);
+
+        e.preventDefault();
+    });
+
+    $(document).on('mousemove touchmove', function(e) {
+        if (!isDragging) return;
+
+        const touch = e.type === 'touchmove' ? e.touches[0] : e;
+        const currentY = touch.pageY;
+        const currentTime = Date.now();
+
+        const deltaY = currentY - lastY;
+        const deltaTime = currentTime - lastTime;
+        
+        if (deltaTime > 0) {
+            velocity = deltaY / deltaTime;
+        }
+
+        const diff = startY - currentY;
+        let newTop = scrollTop - diff;
+
+        if (newTop > 0) {
+            newTop = newTop * 0.2;
+        } else if (newTop < -maxScroll) {
+            const overScroll = -(newTop + maxScroll);
+            newTop = -maxScroll - (overScroll * 0.2);
+        }
+
+        letterContent.css('top', newTop + 'px');
+
+        lastY = currentY;
+        lastTime = currentTime;
+
+        e.preventDefault();
+    });
+
+    $(document).on('mouseup touchend', function() {
+        if (!isDragging) return;
+
+        isDragging = false;
+        letter.removeClass('dragging');
+        letterContent.removeClass('dragging');
+
+        requestAnimationFrame(animateScroll);
+    });
+
+    $(window).on('resize', updateMaxScroll);
+
+    // ============================================
+    // MUSIC PLAYER FUNCTIONALITY
+    // ============================================
+
+    const playlist = [
+        { title: "Meddle About", artist: "Chase Atlantic", url: "music/meddle_about.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Swim", artist: "Chase Atlantic", url: "music/swim.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Slow Down", artist: "Chase Atlantic", url: "music/slow_down.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "It Will Rain", artist: "Bruno Mars", url: "music/it_will_rain.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Best Part", artist: "Daniel Caesar", url: "music/best_part.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Perfect", artist: "One Direction", url: "music/perfect.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Birds of a Feather", artist: "Billie Eilish", url: "music/birds_of_a_feather.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Baby I'm Yours", artist: "Arctic Monkeys", url: "music/baby_im_yours.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Golden Hour", artist: "JVKE", url: "music/golden_hour.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Until I Found You", artist: "Stephen Sanchez", url: "music/until_i_found_you.mp3", cover: "https://via.placeholder.com/60" },
+        { title: "Church", artist: "Chase Atlantic", url: "music/church.mp3", cover: "https://via.placeholder.com/60" }
+    ];
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+
+    const audio = document.getElementById('audio-player');
+    const playBtn = document.getElementById('play-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const progressSlider = document.getElementById('progress-slider');
+    const progress = document.getElementById('progress');
+    const currentTimeEl = document.getElementById('current-time');
+    const durationEl = document.getElementById('duration');
+    const trackTitle = document.getElementById('track-title');
+    const trackArtist = document.getElementById('track-artist');
+    const albumCover = document.getElementById('album-cover');
+    const playlistItems = document.getElementById('playlist-items');
+
+    function formatTime(seconds) {
+        if (!seconds || isNaN(seconds)) return '0:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function loadTrack(index) {
+        if (index < 0 || index >= playlist.length) return;
+        
+        currentTrackIndex = index;
+        const track = playlist[index];
+        
+        trackTitle.textContent = track.title;
+        trackArtist.textContent = track.artist;
+        albumCover.src = track.cover;
+        
+        audio.src = track.url;
+        
+        updatePlaylistUI();
+    }
+
+    function updatePlaylistUI() {
+        playlistItems.innerHTML = '';
+        
+        playlist.forEach((track, index) => {
+            const item = document.createElement('div');
+            item.className = `playlist-item ${index === currentTrackIndex ? 'active' : ''}`;
+            item.innerHTML = `
+                <div class="playlist-item-title">${track.title}</div>
+                <div class="playlist-item-artist">${track.artist}</div>
+            `;
+            item.addEventListener('click', () => {
+                currentTrackIndex = index;
+                loadTrack(index);
+                play();
+            });
+            playlistItems.appendChild(item);
+        });
+    }
+
+    function togglePlay() {
+        if (isPlaying) pause();
+        else play();
+    }
+
+    function play() {
+        isPlaying = true;
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        if (audio.src) audio.play();
+    }
+
+    function pause() {
+        isPlaying = false;
+        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        audio.pause();
+    }
+
+    function nextTrack() {
+        currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+        loadTrack(currentTrackIndex);
+        play();
+    }
+
+    function prevTrack() {
+        currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+        loadTrack(currentTrackIndex);
+        play();
+    }
+
+    audio.addEventListener('timeupdate', () => {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progress.style.width = percent + '%';
+        progressSlider.value = percent;
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+        durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', nextTrack);
+
+    progressSlider.addEventListener('input', (e) => {
+        const percent = e.target.value;
+        const time = (percent / 100) * audio.duration;
+        audio.currentTime = time;
+    });
+
+    playBtn.addEventListener('click', togglePlay);
+    nextBtn.addEventListener('click', nextTrack);
+    prevBtn.addEventListener('click', prevTrack);
+
+    loadTrack(0);
+    updatePlaylistUI();
+});
+</script>
+</body>
+</html>
